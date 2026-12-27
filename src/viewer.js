@@ -84,12 +84,13 @@ function text(parent,value,term){
 function number(idx){return String(idx+1).padStart(3,'0')}
 
 let cursor=0, follow=false, following=null, activeMatch='инерция'
-const picked=()=>follow?following:matches[cursor]
+// A direct selection outside the search results is still a valid quote.
+const picked=()=>follow?following:cursor<0?{index:chosen}:matches[cursor]
 function updateFocus() {
  const hit=picked()
  Array.from(list.children).forEach((row,i)=>row.setAttribute('aria-pressed',follow ? i===matches.length : i===cursor))
  stats.textContent=!input.value.trim()?(cursor+1)+' из 16':!matches.length?'Совпадений нет':(cursor+1)+' из '+matches.length
- el('#before').disabled=el('#after').disabled=matches.length<2 && !follow
+ el('#before').disabled=el('#after').disabled=!matches.length || (matches.length===1 && !follow && cursor>=0)
  el('#quote').disabled=!hit
  el('#copied').textContent=''
  el('#position').textContent=hit?'№ '+number(hit.index)+' · '+messages[hit.index].role+' · '+messages[hit.index].time:'Нет выбранной реплики'
@@ -108,7 +109,9 @@ function read() {
    row.classList.toggle('picked',i===chosen)
    row.onclick=()=>{
       chosen=i;activeMatch=''
-      if(!input.value.trim()){cursor=i;follow=false;updateFocus()}
+      follow=following?.index===i
+      cursor=follow?0:matches.findIndex(hit=>hit.index===i)
+      updateFocus()
       read()
    }
    stream.append(row)
@@ -120,7 +123,7 @@ function visit() {
  const hit=picked()
  if(!hit)return
  chosen=hit.index
- activeMatch=follow?'':input.value.trim().toLowerCase()
+ activeMatch=follow || cursor<0?'':input.value.trim().toLowerCase()
  read()
 }
 function render() {
@@ -163,7 +166,7 @@ function search(){
 }
 function move(d){
  if(!matches.length)return
- cursor=(cursor+d+matches.length)%matches.length
+ cursor=cursor<0?(d>0?0:matches.length-1):(cursor+d+matches.length)%matches.length
  follow=false
  updateFocus()
 }

@@ -77,6 +77,16 @@ async function render({html,pdf,browserName,verify,trainer,scenarios}){
  await check('#stream .picked strong','008')
  await check('#position','008')
  await page.evaluate(()=>{Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>window.cited=text}})})
+ for(const n of [7, 8, 9]){
+   await page.locator('#stream button').nth(n-1).click()
+   await check('#position',String(n).padStart(3,'0'))
+   await page.click('#quote')
+   const citation=await page.evaluate(()=>window.cited)
+   const message=await page.evaluate(i=>messages[i],n-1)
+   assert.ok(citation.includes('> '+message.text))
+   assert.ok(citation.endsWith('message_id: '+message.mid))
+ }
+ await page.locator('#stream button').nth(7).click()
  await page.click('#quote')
  assert.match(await page.evaluate(()=>window.cited),/008 · ChatGPT[\s\S]*> Убираем след[\s\S]*message_id:/)
  }
