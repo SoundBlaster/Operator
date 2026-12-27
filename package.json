@@ -1,0 +1,21 @@
+{
+  "name": "@soundblaster/operator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Build offline interactive guides and printable PDFs from local Markdown and screenshots",
+  "license": "Apache-2.0",
+  "bin": {
+    "operator": "bin/operator.cjs"
+  },
+  "scripts": {
+    "build": "node bin/operator.cjs --project examples/bunker --out dist",
+    "test": "npm run build -- --verify"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "marked": "^16.4.2",
+    "playwright": "^1.56.1"
+  }
+}
