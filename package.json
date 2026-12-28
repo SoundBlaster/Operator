@@ -8,7 +8,7 @@
     "operator": "bin/operator.cjs"
   },
   "scripts": {
-    "build": "node bin/operator.cjs --project examples/bunker --out dist",
+    "build": "node bin/operator.cjs --project examples/reader --out dist",
     "test": "npm run build -- --verify"
   },
   "engines": {
