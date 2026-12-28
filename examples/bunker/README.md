@@ -22,3 +22,5 @@ node bin/operator.cjs --project examples/bunker --out dist --verify
 Параметр `"trainer": "bunker"` подключает [trainer.json](trainer.json) и [beam.gif](beam.gif). В JSON сохранены названия первых четырёх учебных бесед и 16 сообщений второй беседы из `Docs/demo.py`. Если поменяете её текст, синхронизируйте оба файла и проверьте ожидаемые совпадения в [verify.cjs](../../src/verify.cjs).
 
 Для руководства по другому приложению начните с [примера reader](../reader/). Его можно собирать без файлов тренажёра.
+
+В сценарии 07 файл `Docs/screens/filter.png` показывает три меню SiloSelect рядом на учебных данных. В BUNKER они открываются по одному.
