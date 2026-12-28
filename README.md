@@ -18,7 +18,9 @@ npm run build
 
 Если уже установлен Google Chrome, после `npm ci` можно сразу запустить `npm run build -- --browser chrome`.
 
-Откройте `dist/BUNKER.html` или `dist/BUNKER.pdf`. В [примере BUNKER](examples/bunker/) 12 сценариев с вымышленными данными. В HTML есть интерактивный тренажёр инспектора. Для проверки примера запустите `npm test`.
+Откройте `dist/Operator.html` или `dist/Operator.pdf`. Команда `npm test` проверяет [пример reader](examples/reader/).
+
+[Руководство BUNKER](https://github.com/SoundBlaster/BUNKER/tree/main/Docs) и учебные данные тренажёра поддерживаются в репозитории приложения. Для сборки при соседних checkout выполните `bash ../BUNKER/Docs/build.sh "$PWD"`.
 
 ## Инструкция для своего приложения
 
